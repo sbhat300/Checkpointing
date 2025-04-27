@@ -1,5 +1,7 @@
 import taichi as ti
 
+#TODO:MATCH ALGORITHM LIKE ON PAPER
+
 ITERATIONS = 1000
 CHECKPOINTS = 20
 assert ITERATIONS % CHECKPOINTS == 0, 'SUBDIVISIONS SHOULD NOT BE A DECIMAL'
@@ -128,10 +130,7 @@ def substep_grad(s: int):
     for times in range(SUB_ITERATIONS, 0, -1):
         random_thing.grad(times)
         step.grad(times)
-        
-        if(s == CHECKPOINTS - 1):
-            print(f'{950 + times}, {x.grad[times]}, {v.grad[times]}')
-        
+    
     save_grad(s)
     reset_grads()
     

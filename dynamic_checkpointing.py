@@ -228,11 +228,11 @@ def calc_loss():
     loss[None] += diff * diff
     
 @ti.kernel
-def loss_grads(num_checkpoints: int):
-    checkpoints[num_checkpoints - 1].x_grad = x_bkwd.grad[0]
-    checkpoints[num_checkpoints - 1].v_grad = v_bkwd.grad[0]
-    # x_bkwd.grad[checkpoints[num_checkpoints].time_step - checkpoints[num_checkpoints - 1].time_step + 1] = x_bkwd.grad[0]
-    # v_bkwd.grad[checkpoints[num_checkpoints].time_step - checkpoints[num_checkpoints - 1].time_step + 1] = v_bkwd.grad[0]
+def loss_grads():
+    checkpoints[CHECKPOINTS - 1].x_grad = x_bkwd.grad[0]
+    checkpoints[CHECKPOINTS - 1].v_grad = v_bkwd.grad[0]
+    x_bkwd.grad[0] = 0
+    v_bkwd.grad[0] = 0
     
 @ti.kernel
 def step_bkwd(iter: int):
@@ -243,32 +243,25 @@ def step_bkwd(iter: int):
 def random_thing_bkwd(iter: int):
     x_bkwd[iter] += 0.5 * a[None] * dt * dt
 
-def backward(iter: int, biggest_diff: int, num_checkpoints: int):
+def backward(iter: int, biggest_diff: int):
     reset_sim(biggest_diff)
     load_state(iter)
     
     sim_len = checkpoints[iter + 1].time_step - checkpoints[iter].time_step
-    # print(f'iter:{iter} cp1:{checkpoints[iter + 1].time_step}, cp2:{checkpoints[iter].time_step}')
     
     for times in range(1, sim_len + 1):
         step_bkwd(times)
         random_thing_bkwd(times)
-    
-    # print(f'{checkpoints[iter + 1].x}, {checkpoints[iter + 1].v}\n{x_bkwd[sim_len]}, {v_bkwd[sim_len]}')
-    
-    # if iter != num_checkpoints - 1:
+
     load_grad(iter + 1, sim_len)
         
     for times in range(sim_len, 0, -1):
         random_thing_bkwd.grad(times)
         step_bkwd.grad(times)
-        # print(f'{checkpoints[iter].time_step+times}, {x_bkwd.grad[times]}, {v_bkwd.grad[times]}')
-    
-    # print(f'aaaa{checkpoints[iter].time_step}, {x_bkwd.grad[0]}, {v_bkwd.grad[0]}')
         
     save_grad(iter)
     reset_grads(biggest_diff)
-
+    
 if __name__ == '__main__':
     
     for l in range(LEARNING_ITERATIONS):
@@ -283,9 +276,9 @@ if __name__ == '__main__':
         
         with ti.ad.Tape(loss=loss):
             calc_loss()
-        loss_grads(int(num_checkpoints[None]))
-        for i in range(int(num_checkpoints[None]) - 2, -1, -1):
-            backward(i, biggest_diff, int(num_checkpoints[None]))
+        loss_grads()
+        for i in range(CHECKPOINTS - 2, -1, -1):
+            backward(i, biggest_diff)
             
         if l % 10 == 0:
             print(f'ITERATION:{l}')
@@ -293,3 +286,14 @@ if __name__ == '__main__':
             print(f'loss={loss[None]}')
         a[None] -= a.grad[None] * LEARNING_RATE
         a_initial = a[None]
+
+'''
+
+
+da/dloss=-0.4959898086783464 at a=5.0
+loss=0.24502476441743856
+
+da/dloss=-0.4716460185941912 at a=5.048493403331208
+loss=0.22156278719261016
+
+'''
