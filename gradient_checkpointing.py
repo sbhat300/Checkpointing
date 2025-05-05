@@ -27,10 +27,7 @@ checkpoints = {
 }
 
 def allocate():
-    ti.root.dense(ti.i, SUB_ITERATIONS + 1).place(x)
-    ti.root.dense(ti.i, SUB_ITERATIONS + 1).place(x.grad)
-    ti.root.dense(ti.i, SUB_ITERATIONS + 1).place(v)
-    ti.root.dense(ti.i, SUB_ITERATIONS + 1).place(v.grad)
+    ti.root.dense(ti.i, SUB_ITERATIONS + 1).place(x, x.grad, v, v.grad)
     
     ti.root.place(loss)
     ti.root.place(loss.grad)
@@ -64,6 +61,11 @@ def load_grad(s: int):
 def save_grad(s: int):
     checkpoints['x'].grad[s] = x.grad[0]
     checkpoints['v'].grad[s] = v.grad[0]
+    
+@ti.kernel
+def save_last_grads():
+    checkpoints['x'].grad[CHECKPOINTS] = x.grad[SUB_ITERATIONS]
+    checkpoints['v'].grad[CHECKPOINTS] = v.grad[SUB_ITERATIONS]
 
 @ti.kernel    
 def reset_sim():
@@ -124,8 +126,8 @@ def substep_grad(s: int):
         step(times)
         random_thing(times)
     
-    if(s != CHECKPOINTS - 1):
-        load_grad(s + 1)
+    # if(s != CHECKPOINTS - 1):
+    load_grad(s + 1)
         
     for times in range(SUB_ITERATIONS, 0, -1):
         random_thing.grad(times)
@@ -142,10 +144,14 @@ def calc_loss():
 if __name__ == '__main__':
     allocate()
     for l in range(LEARNING_ITERATIONS):
-        with ti.ad.Tape(loss=loss):
-            for s in range(CHECKPOINTS):
+        for s in range(CHECKPOINTS):
                 substep(s)
+        with ti.ad.Tape(loss=loss):
             calc_loss()
+        save_last_grads()
+        for s in range(CHECKPOINTS - 1, -1, -1):
+            substep.grad(s)
+            
         if l % 10 == 0:
             print(f'ITERATION:{l}')
             print(f'da/dloss={a.grad[None]} at a={a[None]}')
