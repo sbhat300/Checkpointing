@@ -1,0 +1,5 @@
+So far:
+-Generalizable gradient/dynamic checkpointing
+-Spring walking sim gradient + dynamic
+-Cloth sim gradient + dynamic
+-Billiards sim gradient + dynamic

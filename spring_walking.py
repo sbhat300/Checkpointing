@@ -73,7 +73,6 @@ checkpoints = {
 def n_input_states():
     return n_sin_waves + 4 * n_objects + 2
 
-
 def allocate_fields():
     ti.root.dense(ti.i, n_springs).place(spring_anchor_a, spring_anchor_b,
                                          spring_length, spring_stiffness,

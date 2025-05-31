@@ -1,1 +1,6 @@
 test.py
+computation_graph.png
+mass_spring/
+__pycache__/
+imgui.ini
+temp.py

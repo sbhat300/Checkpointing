@@ -39,7 +39,7 @@ def reset():
         x.grad[i] = 0
         v[i] = 0
         v.grad[i] = 0
-
+        
 @ti.kernel
 def step(iter: int):
     v[iter] += v[iter - 1] + a[None] * dt

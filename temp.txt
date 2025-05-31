@@ -1,0 +1,187 @@
+checkpoint 0
+level:2147483647
+timestep:0
+x:0.0
+x grad:0.0
+v:0.0
+v grad:0.0
+
+
+checkpoint 1
+level:2
+timestep:231
+x:0.1345575127822773
+x grad:0.0
+v:1.1550000548595563
+v grad:0.0
+
+
+checkpoint 2
+level:2
+timestep:441
+x:0.4884075463962256
+x grad:0.0
+v:2.20500010473188
+v grad:0.0
+
+
+checkpoint 3
+level:2
+timestep:631
+x:0.9985575948578775
+x grad:0.0
+v:3.155000149854459
+v grad:0.0
+
+
+checkpoint 4
+level:2
+timestep:802
+x:1.6120201531336906
+x grad:0.0
+v:4.01000019046478
+v grad:0.0
+
+
+checkpoint 5
+level:2
+timestep:955
+x:2.284837717047924
+x grad:0.0
+v:4.77500022680033
+v grad:0.0
+
+
+checkpoint 6
+level:1
+timestep:971
+x:2.361957724373933
+x grad:0.0
+v:4.855000230600126
+v grad:0.0
+
+
+checkpoint 7
+level:1
+timestep:986
+x:2.4354202313524946
+x grad:0.0
+v:4.930000234162435
+v grad:0.0
+
+
+checkpoint 8
+level:0
+timestep:987
+x:2.440357731821532
+x grad:0.0
+v:4.935000234399922
+v grad:0.0
+
+
+checkpoint 9
+level:0
+timestep:988
+x:2.445300232291044
+x grad:0.0
+v:4.9400002346374094
+v grad:0.0
+
+
+checkpoint 10
+level:0
+timestep:989
+x:2.4502477327610315
+x grad:0.0
+v:4.945000234874897
+v grad:0.0
+
+
+checkpoint 11
+level:0
+timestep:990
+x:2.4552002332314937
+x grad:0.0
+v:4.950000235112384
+v grad:0.0
+
+
+checkpoint 12
+level:0
+timestep:991
+x:2.460157733702431
+x grad:0.0
+v:4.955000235349871
+v grad:0.0
+
+
+checkpoint 13
+level:0
+timestep:992
+x:2.465120234173843
+x grad:0.0
+v:4.9600002355873585
+v grad:0.0
+
+
+checkpoint 14
+level:0
+timestep:993
+x:2.4700877346457304
+x grad:0.0
+v:4.965000235824846
+v grad:0.0
+
+
+checkpoint 15
+level:0
+timestep:994
+x:2.4750602351180926
+x grad:0.0
+v:4.970000236062333
+v grad:0.0
+
+
+checkpoint 16
+level:0
+timestep:995
+x:2.4800377355909298
+x grad:0.0
+v:4.97500023629982
+v grad:0.0
+
+
+checkpoint 17
+level:0
+timestep:996
+x:2.485020236064242
+x grad:0.0
+v:4.9800002365373075
+v grad:0.0
+
+
+checkpoint 18
+level:0
+timestep:997
+x:2.490007736538029
+x grad:0.0
+v:4.985000236774795
+v grad:0.0
+
+
+checkpoint 19
+level:1
+timestep:1000
+x:2.5050002379622405
+x grad:0.0
+v:5.0000002374872565
+v grad:0.0
+
+
+checkpoint 20
+level:1
+timestep:1000
+x:2.5050002379622405
+x grad:0.0
+v:5.0000002374872565
+v grad:0.0

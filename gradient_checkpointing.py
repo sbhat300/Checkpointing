@@ -1,7 +1,5 @@
 import taichi as ti
 
-#TODO:MATCH ALGORITHM LIKE ON PAPER
-
 ITERATIONS = 1000
 CHECKPOINTS = 20
 assert ITERATIONS % CHECKPOINTS == 0, 'SUBDIVISIONS SHOULD NOT BE A DECIMAL'
@@ -145,7 +143,7 @@ if __name__ == '__main__':
     allocate()
     for l in range(LEARNING_ITERATIONS):
         for s in range(CHECKPOINTS):
-                substep(s)
+            substep(s)
         with ti.ad.Tape(loss=loss):
             calc_loss()
         save_last_grads()

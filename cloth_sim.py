@@ -1,5 +1,4 @@
 import taichi as ti
-import os
 
 real = ti.f64
 ti.init(arch=ti.cpu, random_seed=0, default_fp=real) 
@@ -17,7 +16,7 @@ vec = lambda: ti.Vector.field(3, dtype=real)
 n = 128
 quad_size = 1.0 / n
 dt = 4e-2 / n
-ITERATIONS = 2000
+ITERATIONS = 500
 LEARNING_ITERATIONS = 100
 LEARNING_RATE = 1e-6
 
@@ -156,6 +155,8 @@ def reset():
         v.grad[s, i, j] = 0
         loss[None] = 0
         loss.grad[None] = 0
+        ball_center.grad[0] = 0
+        initial_v.grad[None] = 0
 
 if __name__ == '__main__':
     OUTPUT = False

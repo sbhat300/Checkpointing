@@ -44,11 +44,15 @@ def random_thing():
 def substep():
     step()
     random_thing()
+    
+@ti.kernel
+def calc_prev_state():
+    x[None] -= v[None] * dt + 0.5 * a[None] * dt * dt
+    v[None] -= a[None] * dt
 
 @ti.ad.grad_for(substep)
 def substep_grad():
-    x[None] -= v[None] * dt + 0.5 * a[None] * dt * dt
-    v[None] -= a[None] * dt
+    calc_prev_state()
     
     random_thing.grad()
     step.grad()

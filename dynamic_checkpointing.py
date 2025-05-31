@@ -1,4 +1,5 @@
 import taichi as ti
+import time
 
 ITERATIONS = 1000
 LEARNING_ITERATIONS = 1000
@@ -206,7 +207,6 @@ def substep(iter: int):
     
     step_fwd()
     random_thing_fwd()
-        
     checkpoint_allocation(iter)
             
 def forward():
@@ -260,7 +260,7 @@ def backward(iter: int, biggest_diff: int):
         step_bkwd.grad(times)
         
     save_grad(iter)
-    reset_grads(biggest_diff)
+    reset_grads(sim_len + 1)
     
 if __name__ == '__main__':
     
@@ -269,7 +269,9 @@ if __name__ == '__main__':
         ti.init()
         allocate_fwd(a_initial)
         reset()
+        
         biggest_diff = forward()
+        
         # debug_print_cp()
         allocate_bkwd(biggest_diff)
         load_fwd_bkwd()
@@ -286,14 +288,3 @@ if __name__ == '__main__':
             print(f'loss={loss[None]}')
         a[None] -= a.grad[None] * LEARNING_RATE
         a_initial = a[None]
-
-'''
-
-
-da/dloss=-0.4959898086783464 at a=5.0
-loss=0.24502476441743856
-
-da/dloss=-0.4716460185941912 at a=5.048493403331208
-loss=0.22156278719261016
-
-'''
