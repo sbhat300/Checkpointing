@@ -2,10 +2,7 @@ import taichi as ti
 
 INT_MAX = 2147483647
 real = ti.f64
-scalar = lambda: ti.field(dtype=real)
 scalar_int = lambda: ti.field(dtype=ti.i32)
-vec2 = lambda: ti.Vector.field(2, dtype=real)
-vec3 = lambda: ti.Vector.field(3, dtype=real)
 
 @ti.data_oriented
 class gradient_checkpoint:
@@ -27,7 +24,7 @@ class gradient_checkpoint:
         self.counter = 0
         
         self.field_labels = [ti.i, ti.ij, ti.ijk, ti.ijkl]
-        self.constant_labels = [ti.i, ti.i, ti.ij, ti.ijk]
+        self.constant_labels = [ti.i, ti.i, ti.ij, ti.ijk, ti.ijkl]
                 
     def register_evolving(self, ndim: int, dims: tuple, field, dtype):
         self.field_data[self.counter] = {'ndim': ndim, 'dims': dims, 'field': field}
@@ -389,7 +386,7 @@ class dynamic_checkpoint:
         self.init_cond_save = None
         
         self.field_labels = [ti.i, ti.ij, ti.ijk, ti.ijkl]
-        self.constant_labels = [ti.i, ti.i, ti.ij, ti.ijk]
+        self.constant_labels = [ti.i, ti.i, ti.ij, ti.ijk, ti.ijkl]
         
         self.global_iteration = 0
         

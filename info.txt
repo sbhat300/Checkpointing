@@ -3,3 +3,4 @@ So far:
 -Spring walking sim gradient + dynamic
 -Cloth sim gradient + dynamic
 -Billiards sim gradient + dynamic
+-SPH sim gradient
